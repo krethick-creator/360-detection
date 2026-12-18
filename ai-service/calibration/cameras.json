@@ -1,0 +1,36 @@
+{
+  "cameras": [
+    {
+      "channel": "front",
+      "source": "usb://0",
+      "mounting_yaw_deg": 0.0,
+      "mounting_height_m": 1.12,
+      "fov_horizontal_deg": 110.0,
+      "enabled": true
+    },
+    {
+      "channel": "rear",
+      "source": "usb://1",
+      "mounting_yaw_deg": 180.0,
+      "mounting_height_m": 0.92,
+      "fov_horizontal_deg": 120.0,
+      "enabled": true
+    },
+    {
+      "channel": "left",
+      "source": "rtsp://127.0.0.1:8554/left",
+      "mounting_yaw_deg": 270.0,
+      "mounting_height_m": 0.98,
+      "fov_horizontal_deg": 100.0,
+      "enabled": false
+    },
+    {
+      "channel": "right",
+      "source": "rtsp://127.0.0.1:8554/right",
+      "mounting_yaw_deg": 90.0,
+      "mounting_height_m": 0.98,
+      "fov_horizontal_deg": 100.0,
+      "enabled": false
+    }
+  ]
+}

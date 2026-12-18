@@ -1,0 +1,104 @@
+import { z } from 'zod';
+export declare const tyreBrakeConditionSchema: z.ZodEnum<["Good", "Fair", "Worn", "Needs Replacement", "Unknown"]>;
+export declare const overallConditionSchema: z.ZodEnum<["Excellent", "Good", "Fair", "Needs Attention", "Unknown"]>;
+export declare const fuelTypeSchema: z.ZodEnum<["Petrol", "Electric", "Hybrid", "Unknown"]>;
+export declare const featureAvailabilitySchema: z.ZodEnum<["Yes", "No", "Unknown"]>;
+export declare const specSourceSchema: z.ZodEnum<["catalog_reference", "user_entered", "unavailable"]>;
+export declare const silhouetteKeySchema: z.ZodEnum<["sport", "naked", "cruiser", "adventure", "commuter", "scooter", "generic"]>;
+export declare const motorcycleProfileInputSchema: z.ZodObject<{
+    riderName: z.ZodString;
+    manufacturer: z.ZodString;
+    model: z.ZodString;
+    variant: z.ZodDefault<z.ZodString>;
+    year: z.ZodDefault<z.ZodNullable<z.ZodNumber>>;
+    colorName: z.ZodDefault<z.ZodString>;
+    accentHex: z.ZodDefault<z.ZodString>;
+    engineCapacityCc: z.ZodDefault<z.ZodNullable<z.ZodNumber>>;
+    fuelType: z.ZodDefault<z.ZodEnum<["Petrol", "Electric", "Hybrid", "Unknown"]>>;
+    odometerKm: z.ZodDefault<z.ZodNumber>;
+    frontTyreCondition: z.ZodDefault<z.ZodEnum<["Good", "Fair", "Worn", "Needs Replacement", "Unknown"]>>;
+    rearTyreCondition: z.ZodDefault<z.ZodEnum<["Good", "Fair", "Worn", "Needs Replacement", "Unknown"]>>;
+    brakeCondition: z.ZodDefault<z.ZodEnum<["Good", "Fair", "Worn", "Needs Replacement", "Unknown"]>>;
+    absAvailable: z.ZodDefault<z.ZodEnum<["Yes", "No", "Unknown"]>>;
+    tractionControlAvailable: z.ZodDefault<z.ZodEnum<["Yes", "No", "Unknown"]>>;
+    lastServiceDate: z.ZodDefault<z.ZodNullable<z.ZodString>>;
+    overallCondition: z.ZodDefault<z.ZodEnum<["Excellent", "Good", "Fair", "Needs Attention", "Unknown"]>>;
+    customPhotoUrl: z.ZodDefault<z.ZodNullable<z.ZodString>>;
+    silhouetteKey: z.ZodDefault<z.ZodEnum<["sport", "naked", "cruiser", "adventure", "commuter", "scooter", "generic"]>>;
+    isCustomModel: z.ZodDefault<z.ZodBoolean>;
+    specSources: z.ZodDefault<z.ZodObject<{
+        engineCapacityCc: z.ZodEnum<["catalog_reference", "user_entered", "unavailable"]>;
+        fuelType: z.ZodEnum<["catalog_reference", "user_entered", "unavailable"]>;
+        absAvailable: z.ZodEnum<["catalog_reference", "user_entered", "unavailable"]>;
+        tractionControlAvailable: z.ZodEnum<["catalog_reference", "user_entered", "unavailable"]>;
+    }, "strip", z.ZodTypeAny, {
+        engineCapacityCc: "catalog_reference" | "user_entered" | "unavailable";
+        fuelType: "catalog_reference" | "user_entered" | "unavailable";
+        absAvailable: "catalog_reference" | "user_entered" | "unavailable";
+        tractionControlAvailable: "catalog_reference" | "user_entered" | "unavailable";
+    }, {
+        engineCapacityCc: "catalog_reference" | "user_entered" | "unavailable";
+        fuelType: "catalog_reference" | "user_entered" | "unavailable";
+        absAvailable: "catalog_reference" | "user_entered" | "unavailable";
+        tractionControlAvailable: "catalog_reference" | "user_entered" | "unavailable";
+    }>>;
+    isActive: z.ZodOptional<z.ZodBoolean>;
+}, "strip", z.ZodTypeAny, {
+    riderName: string;
+    manufacturer: string;
+    model: string;
+    variant: string;
+    year: number | null;
+    colorName: string;
+    accentHex: string;
+    engineCapacityCc: number | null;
+    fuelType: "Unknown" | "Petrol" | "Electric" | "Hybrid";
+    odometerKm: number;
+    frontTyreCondition: "Good" | "Fair" | "Worn" | "Needs Replacement" | "Unknown";
+    rearTyreCondition: "Good" | "Fair" | "Worn" | "Needs Replacement" | "Unknown";
+    brakeCondition: "Good" | "Fair" | "Worn" | "Needs Replacement" | "Unknown";
+    absAvailable: "Unknown" | "Yes" | "No";
+    tractionControlAvailable: "Unknown" | "Yes" | "No";
+    lastServiceDate: string | null;
+    overallCondition: "Good" | "Fair" | "Unknown" | "Excellent" | "Needs Attention";
+    customPhotoUrl: string | null;
+    silhouetteKey: "sport" | "naked" | "cruiser" | "adventure" | "commuter" | "scooter" | "generic";
+    isCustomModel: boolean;
+    specSources: {
+        engineCapacityCc: "catalog_reference" | "user_entered" | "unavailable";
+        fuelType: "catalog_reference" | "user_entered" | "unavailable";
+        absAvailable: "catalog_reference" | "user_entered" | "unavailable";
+        tractionControlAvailable: "catalog_reference" | "user_entered" | "unavailable";
+    };
+    isActive?: boolean | undefined;
+}, {
+    riderName: string;
+    manufacturer: string;
+    model: string;
+    variant?: string | undefined;
+    year?: number | null | undefined;
+    colorName?: string | undefined;
+    accentHex?: string | undefined;
+    engineCapacityCc?: number | null | undefined;
+    fuelType?: "Unknown" | "Petrol" | "Electric" | "Hybrid" | undefined;
+    odometerKm?: number | undefined;
+    frontTyreCondition?: "Good" | "Fair" | "Worn" | "Needs Replacement" | "Unknown" | undefined;
+    rearTyreCondition?: "Good" | "Fair" | "Worn" | "Needs Replacement" | "Unknown" | undefined;
+    brakeCondition?: "Good" | "Fair" | "Worn" | "Needs Replacement" | "Unknown" | undefined;
+    absAvailable?: "Unknown" | "Yes" | "No" | undefined;
+    tractionControlAvailable?: "Unknown" | "Yes" | "No" | undefined;
+    lastServiceDate?: string | null | undefined;
+    overallCondition?: "Good" | "Fair" | "Unknown" | "Excellent" | "Needs Attention" | undefined;
+    customPhotoUrl?: string | null | undefined;
+    silhouetteKey?: "sport" | "naked" | "cruiser" | "adventure" | "commuter" | "scooter" | "generic" | undefined;
+    isCustomModel?: boolean | undefined;
+    specSources?: {
+        engineCapacityCc: "catalog_reference" | "user_entered" | "unavailable";
+        fuelType: "catalog_reference" | "user_entered" | "unavailable";
+        absAvailable: "catalog_reference" | "user_entered" | "unavailable";
+        tractionControlAvailable: "catalog_reference" | "user_entered" | "unavailable";
+    } | undefined;
+    isActive?: boolean | undefined;
+}>;
+export type MotorcycleProfileInput = z.infer<typeof motorcycleProfileInputSchema>;
+//# sourceMappingURL=motorcycleSchema.d.ts.map
