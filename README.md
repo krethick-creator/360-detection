@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # ROADGUARD 360
 
 **Predict the danger before it reaches you.**
@@ -114,3 +115,6 @@ The cockpit and backend separate three distinct speed concepts:
 | Browser Geolocation GNSS | **Implemented (`GPS_SINGLE`)** | Opt-in `navigator.geolocation`; never mislabeled as RTK Fixed |
 | CAN Bus / RTK-GNSS Serial / NTRIP | **Modular Hardware Adapters** | Read-only CAN stub, NMEA `$GNGGA` SerialPort adapter, RTCM adapter awaiting physical hardware |
 | Python OpenCV / YOLO / ByteTrack | **Optional Microservice** | Lean-angle horizon compensation, pinhole depth estimation, overlap deduplication |
+=======
+# 360-detection
+>>>>>>> 597a73a8b5c09d7eed57e66dae97a29c9f0a2518
