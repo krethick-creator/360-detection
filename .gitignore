@@ -1,0 +1,9 @@
+.venv/
+venv/
+node_modules/
+dist/
+build/
+.env
+.env.local
+__pycache__/
+*.pyc
